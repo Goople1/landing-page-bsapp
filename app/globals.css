@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #0D0D12;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-attachment: fixed;
+    color: #F1F0F5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0D0D12; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6366F1, #8B5CF6);
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Indigo/violet gradient text — for key words only ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #818CF8 0%, #6366F1 40%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Logo wordmark gradient (Jakarta Sans, tight) ── */
+  .logo-wordmark {
+    background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 50%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Hero BSAPP brand name gradient ── */
+  .hero-brand {
+    background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 45%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+  }
+
+  /* ── Cards ── */
+  .card-base {
+    @apply bg-[#13131A] border rounded-2xl p-8 transition-all duration-300;
+    border-color: rgba(255,255,255,0.07);
+  }
+  .card-base:hover {
+    border-color: rgba(99,102,241,0.35);
+    box-shadow: 0 0 50px rgba(99,102,241,0.10);
+    transform: translateY(-3px);
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center font-semibold rounded-xl py-3 px-7 transition-all duration-300;
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 28px rgba(99,102,241,0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center font-semibold rounded-xl py-3 px-7 transition-all duration-300;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.70);
+  }
+  .btn-outline:hover {
+    border-color: rgba(99,102,241,0.50);
+    color: #818CF8;
+    background: rgba(99,102,241,0.08);
+  }
+
+  /* ── Terminal inputs ── */
+  .input-terminal {
+    @apply w-full bg-transparent border-0 border-b py-3 text-sm outline-none transition-all duration-300;
+    border-bottom-color: rgba(255,255,255,0.10);
+    color: #F1F0F5;
+  }
+  .input-terminal::placeholder { color: rgba(255,255,255,0.22); }
+  .input-terminal:focus { border-bottom-color: rgba(99,102,241,0.60); }
+
+  /* ── Badge ── */
+  .section-badge {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs mb-6;
+    border: 1px solid rgba(99,102,241,0.28);
+    background: rgba(99,102,241,0.08);
+    color: rgba(129,140,248,0.90);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Nav / footer links ── */
+  .nav-link { color: rgba(255,255,255,0.50); transition: color 0.2s; }
+  .nav-link:hover { color: rgba(255,255,255,0.90); }
+
+  .footer-link { color: rgba(255,255,255,0.38); transition: color 0.2s; }
+  .footer-link:hover { color: rgba(255,255,255,0.75); }
+
+  .footer-link-wa { color: rgba(37,211,102,0.65); transition: color 0.2s; }
+  .footer-link-wa:hover { color: #25D366; }
+
+  /* ── Icon buttons ── */
+  .icon-btn {
+    border: 1px solid rgba(255,255,255,0.09);
+    color: rgba(255,255,255,0.32);
+    transition: all 0.2s;
+  }
+  .icon-btn:hover {
+    border-color: rgba(99,102,241,0.40);
+    color: #818CF8;
+  }
+
+  /* ── WhatsApp contact btn ── */
+  .wa-btn {
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.55);
+    transition: all 0.3s;
+  }
+  .wa-btn:hover {
+    border-color: rgba(37,211,102,0.40);
+    color: rgba(255,255,255,0.90);
+    background: rgba(37,211,102,0.05);
+  }
+
+  /* ── Thin accent rule ── */
+  .accent-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99,102,241,0.40), transparent);
+  }
+}
